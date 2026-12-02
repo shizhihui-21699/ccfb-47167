@@ -1,0 +1,14 @@
+# 古文标点助手 —— 运行依赖
+#
+# 本项目**零第三方依赖**，只使用 Python 标准库（json / re / http.server /
+# urllib / difflib / unittest / argparse / dataclasses …），
+# 可在与互联网隔离的研究所机房直接运行，无需 pip install。
+#
+# 要求：Python >= 3.9（开发与验证环境为 Python 3.15；代码使用
+# `from __future__ import annotations`，类型注解在旧版亦可解析）。
+#
+# 测试与演示：
+#   ./run_tests.sh
+#   ./run_demo.sh            # HTTP 桩服务全链路演示
+#   python3 -m ancient_punct.cli demo          # 进程内桩演示
+#   python3 -m ancient_punct.cli serve          # 单独启动桩服务

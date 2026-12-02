@@ -1,0 +1,52 @@
+{
+  "samples": [
+    {
+      "id": "hongmen",
+      "title": "鸿门宴（节选）",
+      "source": "《史记·项羽本纪》",
+      "sample_file": "samples/hongmen.txt",
+      "draft_file": "stub_drafts/hongmen.annotated.txt",
+      "note": "对话密集、引号多对；人名（沛公、项羽、范增、曹无伤、子婴）与地名（霸上、鸿门、新丰、关中、山东）集中。"
+    },
+    {
+      "id": "lianpo",
+      "title": "完璧归赵·缪贤荐蔺相如（节选）",
+      "source": "《史记·廉颇蔺相如列传》",
+      "sample_file": "samples/lianpo.txt",
+      "draft_file": "stub_drafts/lianpo.annotated.txt",
+      "note": "含三层嵌套引号（外双内单再双）；国名/人名/称呼交错，且「遗赵王书」的「书」是书信义，用于检验语境歧义。"
+    },
+    {
+      "id": "caogui",
+      "title": "曹刿论战",
+      "source": "《左传·庄公十年》",
+      "sample_file": "samples/caogui.txt",
+      "draft_file": "stub_drafts/caogui.annotated.txt",
+      "note": "短兵相接的问答体；「刿」为「曹刿」省称，「齐」为齐国，「长勺」为战地。"
+    },
+    {
+      "id": "suwu",
+      "title": "苏武传（节选）",
+      "source": "《汉书·李广苏建传》",
+      "sample_file": "samples/suwu.txt",
+      "draft_file": "stub_drafts/suwu.annotated.txt",
+      "note": "西北史地与匈奴名号密集：且鞮侯单于、昆邪王、浞野侯、阏氏、缑王、长水等生僻专名。"
+    },
+    {
+      "id": "boyi",
+      "title": "伯夷列传（节选，含孔子引《论语》）",
+      "source": "《史记·伯夷列传》",
+      "sample_file": "samples/boyi.txt",
+      "draft_file": "stub_drafts/boyi.annotated.txt",
+      "note": "含《诗》《书》书名号与多条孔子引语：「伯夷叔齐不念旧恶怨是用希」与《论语·公冶长》起止一致；「求仁得仁又何怨乎」是《史记》引文，与《论语·述而》传世本「求仁而得仁又何怨」有异文，核对程序应提示人工对勘。"
+    },
+    {
+      "id": "baorenan",
+      "title": "报任安书·发愤著书（节选）",
+      "source": "《汉书·司马迁传》（《报任安书》）",
+      "sample_file": "samples/baorenan.txt",
+      "draft_file": "stub_drafts/baorenan.annotated.txt",
+      "note": "书名密集：《周易》《春秋》《离骚》《国语》《兵法》《吕览》《说难》《孤愤》《诗》；兼有人名与「秦」「蜀」地名。"
+    }
+  ]
+}

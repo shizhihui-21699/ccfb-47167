@@ -1,0 +1,155 @@
+[
+  {
+    "name": "改字（曹无伤→曹无殇）",
+    "description": "把专名标签内的原字「伤」改成「殇」，违反逐字保真。",
+    "expected_codes": [
+      "fidelity-replace"
+    ],
+    "detected_codes": [
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "fidelity-replace",
+      "mark-missing",
+      "mark-unknown",
+      "marks-has-errors",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 3,
+    "warn_count": 1
+  },
+  {
+    "name": "脱字（霸上→上）",
+    "description": "模型漏了原字「霸」，专名也随之残缺。",
+    "expected_codes": [
+      "fidelity-missing"
+    ],
+    "detected_codes": [
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "fidelity-missing",
+      "mark-missing",
+      "mark-unknown",
+      "marks-has-errors",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 3,
+    "warn_count": 1
+  },
+  {
+    "name": "私自增字（大怒→大怒道）",
+    "description": "模型插入了原文没有的实字「道」，而不是只加标点。",
+    "expected_codes": [
+      "fidelity-insert-illegal"
+    ],
+    "detected_codes": [
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "fidelity-insert-illegal",
+      "marks-correct",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 1,
+    "warn_count": 0
+  },
+  {
+    "name": "对话引号未闭合",
+    "description": "删除「为击破沛公军！」后的闭引号，造成引号栈未闭合。",
+    "expected_codes": [
+      "quote-unclosed"
+    ],
+    "detected_codes": [
+      "char-for-char-ok",
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "marks-correct",
+      "quote-unclosed"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 1,
+    "warn_count": 0
+  },
+  {
+    "name": "专名错类（鸿门 地→人）",
+    "description": "标签类别与专名表不一致，人名/地名/书名必须标对。",
+    "expected_codes": [
+      "mark-wrong-type"
+    ],
+    "detected_codes": [
+      "char-for-char-ok",
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "mark-type-mismatch-span",
+      "mark-wrong-type",
+      "marks-has-errors",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 2,
+    "warn_count": 1
+  },
+  {
+    "name": "专名漏标（范增）",
+    "description": "模型没有给人名「范增」加专名号。",
+    "expected_codes": [
+      "mark-missing"
+    ],
+    "detected_codes": [
+      "char-for-char-ok",
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "mark-missing",
+      "marks-has-errors",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 1,
+    "warn_count": 1
+  },
+  {
+    "name": "专名标签残缺",
+    "description": "闭标签缺失，标签栈无法正确配对。",
+    "expected_codes": [
+      "tag-unbalanced"
+    ],
+    "detected_codes": [
+      "char-for-char-ok",
+      "citations-none-verified",
+      "dialogue-not-classic-quote",
+      "mark-missing",
+      "marks-has-errors",
+      "quotes-paired",
+      "tag-unbalanced"
+    ],
+    "all_detected": true,
+    "accepted": false,
+    "error_count": 2,
+    "warn_count": 1
+  },
+  {
+    "name": "引文起止对不上（异文/误引）",
+    "description": "引文「失之毫厘谬以千里」与本地《易》语料「失之豪厘差以千里」不是连续原文，且附近有《易》归属，必须报引文核对失败。",
+    "expected_codes": [
+      "citation-source-mismatch"
+    ],
+    "detected_codes": [
+      "char-for-char-ok",
+      "citation-source-mismatch",
+      "citation-summary",
+      "marks-correct",
+      "quotes-paired"
+    ],
+    "all_detected": true,
+    "accepted": true,
+    "error_count": 0,
+    "warn_count": 2
+  }
+]

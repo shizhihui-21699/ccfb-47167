@@ -1,0 +1,1960 @@
+{
+  "tool": "guwen-punctuation-assistant",
+  "version": "1.0.0",
+  "sample_count": 6,
+  "all_accepted": true,
+  "samples": [
+    {
+      "id": "hongmen",
+      "title": "鸿门宴（节选）",
+      "source": "《史记·项羽本纪》",
+      "note": "对话密集、引号多对；人名（沛公、项羽、范增、曹无伤、子婴）与地名（霸上、鸿门、新丰、关中、山东）集中。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 141,
+      "raw_sha256": "581b6e647b7c0a09eeab08026a83ed8913e7b59edf4776262776fb4145e4ebd5",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "info": 4,
+        "pass": 3
+      },
+      "clean_text": "沛公军霸上，未得与项羽相见。沛公左司马曹无伤使人言于项羽曰：“沛公欲王关中，使子婴为相，珍宝尽有之。”项羽大怒曰：“旦日飨士卒，为击破沛公军！”当是时，项羽兵四十万，在新丰鸿门；沛公兵十万，在霸上。范增说项羽曰：“沛公居山东时，贪于财货，好美姬。今入关，财物无所取，妇女无所幸，此其志不在小。吾令人望其气，皆为龙虎，成五采，此天子气也。急击勿失！”",
+      "marks": [
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 0,
+          "raw_end": 2
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "霸上",
+          "raw_start": 3,
+          "raw_end": 5
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "项羽",
+          "raw_start": 8,
+          "raw_end": 10
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 12,
+          "raw_end": 14
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "曹无伤",
+          "raw_start": 17,
+          "raw_end": 20
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "项羽",
+          "raw_start": 24,
+          "raw_end": 26
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 27,
+          "raw_end": 29
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "关中",
+          "raw_start": 31,
+          "raw_end": 33
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "子婴",
+          "raw_start": 34,
+          "raw_end": 36
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "项羽",
+          "raw_start": 43,
+          "raw_end": 45
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 56,
+          "raw_end": 58
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "项羽",
+          "raw_start": 62,
+          "raw_end": 64
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "新丰",
+          "raw_start": 69,
+          "raw_end": 71
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "鸿门",
+          "raw_start": 71,
+          "raw_end": 73
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 73,
+          "raw_end": 75
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "霸上",
+          "raw_start": 79,
+          "raw_end": 81
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "范增",
+          "raw_start": 81,
+          "raw_end": 83
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "项羽",
+          "raw_start": 84,
+          "raw_end": 86
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "沛公",
+          "raw_start": 87,
+          "raw_end": 89
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "山东",
+          "raw_start": 90,
+          "raw_end": 92
+        }
+      ],
+      "citations": [
+        {
+          "quote": "沛公欲王关中使子婴为相珍宝尽有之",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求也虽执鞭之士吾亦为之如不可求从吾所好",
+          "hint_ratio": 0.1053
+        },
+        {
+          "quote": "旦日飨士卒为击破沛公军",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "可求也虽执鞭之士吾亦为",
+          "hint_ratio": 0.1818
+        },
+        {
+          "quote": "沛公居山东时贪于财货好美姬今入关财物无所取妇女无所幸此其志不在小吾令人望其气皆为龙虎成五采此天子气也急击勿失",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "卫灵公",
+          "hint_snippet": "道不同不相为谋",
+          "hint_ratio": 0.0656
+        }
+      ],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 141 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 141
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 3 对）。",
+          "details": {
+            "double_quote_pairs": 3
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 20 处，原文专名表命中 20 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 20,
+            "expected": 20,
+            "by_type": {
+              "人": 14,
+              "地": 6,
+              "书": 0
+            }
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「沛公欲王关中使子婴为相珍宝尽有之…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "沛公欲王关中使子婴为相珍宝尽有之"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「旦日飨士卒为击破沛公军…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "旦日飨士卒为击破沛公军"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「沛公居山东时贪于财货好美姬今入关财物无所取妇女无…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "沛公居山东时贪于财货好美姬今入关财物无所取妇女无所幸此其志不在小吾令人望其气皆为龙虎成五采此天子气也急击勿失"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "citations-none-verified",
+          "message": "共 3 对双引号，均为正文对话，无需要与典籍原文核对的引文。",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "lianpo",
+      "title": "完璧归赵·缪贤荐蔺相如（节选）",
+      "source": "《史记·廉颇蔺相如列传》",
+      "note": "含三层嵌套引号（外双内单再双）；国名/人名/称呼交错，且「遗赵王书」的「书」是书信义，用于检验语境歧义。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 253,
+      "raw_sha256": "22a1362c035f0075cf447b458ba0e522076e337b174b4c289f562e17df37ff15",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "info": 5,
+        "pass": 3
+      },
+      "clean_text": "蔺相如者，赵人也，为赵宦者令缪贤舍人。赵惠文王时，得楚和氏璧。秦昭王闻之，使人遗赵王书，愿以十五城请易璧。赵王与大将军廉颇诸大臣谋：欲予秦，秦城恐不可得，徒见欺；欲勿予，即患秦兵之来。计未定，求人可使报秦者，未得。宦者令缪贤曰：“臣舍人蔺相如可使。”王问：“何以知之？”对曰：“臣尝有罪，窃计欲亡走燕，臣舍人相如止臣，曰：‘君何以知燕王？’臣语曰：‘臣尝从大王与燕王会境上，燕王私握臣手，曰：“愿结友”。以此知之，故欲往。’相如谓臣曰：‘夫赵强而燕弱，而君幸于赵王，故燕王欲结于君。今君乃亡赵走燕，燕畏赵，其势必不敢留君，而束君归赵矣。君不如肉袒伏斧质请罪，则幸得脱矣。’臣从其计，大王亦幸赦臣。臣窃以为其人勇士，有智谋，宜可使。”",
+      "marks": [
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "蔺相如",
+          "raw_start": 0,
+          "raw_end": 3
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 4,
+          "raw_end": 5
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 8,
+          "raw_end": 9
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "缪贤",
+          "raw_start": 12,
+          "raw_end": 14
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "赵惠文王",
+          "raw_start": 16,
+          "raw_end": 20
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "楚",
+          "raw_start": 22,
+          "raw_end": 23
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "秦昭王",
+          "raw_start": 26,
+          "raw_end": 29
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "赵王",
+          "raw_start": 34,
+          "raw_end": 36
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "赵王",
+          "raw_start": 45,
+          "raw_end": 47
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "廉颇",
+          "raw_start": 51,
+          "raw_end": 53
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "秦",
+          "raw_start": 59,
+          "raw_end": 60
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "秦",
+          "raw_start": 60,
+          "raw_end": 61
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "秦",
+          "raw_start": 74,
+          "raw_end": 75
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "秦",
+          "raw_start": 86,
+          "raw_end": 87
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "缪贤",
+          "raw_start": 93,
+          "raw_end": 95
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "蔺相如",
+          "raw_start": 99,
+          "raw_end": 102
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "燕",
+          "raw_start": 121,
+          "raw_end": 122
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "相如",
+          "raw_start": 125,
+          "raw_end": 127
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "燕王",
+          "raw_start": 134,
+          "raw_end": 136
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "大王",
+          "raw_start": 142,
+          "raw_end": 144
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "燕王",
+          "raw_start": 145,
+          "raw_end": 147
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "燕王",
+          "raw_start": 150,
+          "raw_end": 152
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "相如",
+          "raw_start": 167,
+          "raw_end": 169
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 173,
+          "raw_end": 174
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "燕",
+          "raw_start": 176,
+          "raw_end": 177
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "赵王",
+          "raw_start": 182,
+          "raw_end": 184
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "燕王",
+          "raw_start": 185,
+          "raw_end": 187
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 195,
+          "raw_end": 196
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "燕",
+          "raw_start": 197,
+          "raw_end": 198
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "燕",
+          "raw_start": 198,
+          "raw_end": 199
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 200,
+          "raw_end": 201
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "赵",
+          "raw_start": 212,
+          "raw_end": 213
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "大王",
+          "raw_start": 233,
+          "raw_end": 235
+        }
+      ],
+      "citations": [
+        {
+          "quote": "臣舍人蔺相如可使",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "士吾亦为之如不可",
+          "hint_ratio": 0.25
+        },
+        {
+          "quote": "何以知之",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "子罕",
+          "hint_snippet": "知松柏之",
+          "hint_ratio": 0.5
+        },
+        {
+          "quote": "愿结友",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "公冶长",
+          "hint_snippet": "子曰伯夷叔齐不念旧恶怨是用希",
+          "hint_ratio": 0.0
+        },
+        {
+          "quote": "臣尝有罪窃计欲亡走燕臣舍人相如止臣曰君何以知燕王臣语曰臣尝从大王与燕王会境上燕王私握臣手曰愿结友以此知之故欲往相如谓臣曰夫赵强而燕弱而君幸于赵王故燕王欲结于君今君乃亡赵走燕燕畏赵其势必不敢留君而束君归赵矣君不如肉袒伏斧质请罪则幸得脱矣臣从其计大王亦幸赦臣臣窃以为其人勇士有智谋宜可使",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "卫灵公",
+          "hint_snippet": "道不同不相为谋",
+          "hint_ratio": 0.0405
+        }
+      ],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 253 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 253
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 4 对）。",
+          "details": {
+            "double_quote_pairs": 4
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 33 处，原文专名表命中 33 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 33,
+            "expected": 33,
+            "by_type": {
+              "人": 18,
+              "地": 15,
+              "书": 0
+            }
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「臣舍人蔺相如可使…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "臣舍人蔺相如可使"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「何以知之…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "何以知之"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「愿结友…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "愿结友"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「臣尝有罪窃计欲亡走燕臣舍人相如止臣曰君何以知燕王…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "臣尝有罪窃计欲亡走燕臣舍人相如止臣曰君何以知燕王臣语曰臣尝从大王与燕王会境上燕王私握臣手曰愿结友以此知之故欲往相如谓臣曰夫赵强而燕弱而君幸于赵王故燕王欲结于君今君乃亡赵走燕燕畏赵其势必不敢留君而束君归赵矣君不如肉袒伏斧质请罪则幸得脱矣臣从其计大王亦幸赦臣臣窃以为其人勇士有智谋宜可使"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "citations-none-verified",
+          "message": "共 4 对双引号，均为正文对话，无需要与典籍原文核对的引文。",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "caogui",
+      "title": "曹刿论战",
+      "source": "《左传·庄公十年》",
+      "note": "短兵相接的问答体；「刿」为「曹刿」省称，「齐」为齐国，「长勺」为战地。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 171,
+      "raw_sha256": "6958719b648d10551a99470c540cb3e03d59fd3da6a5d2fdf7e5fc2815220f19",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "info": 11,
+        "pass": 3
+      },
+      "clean_text": "十年春，齐师伐我。公将战，曹刿请见。其乡人曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“小惠未遍，民弗从也。”公曰：“小信未孚，神弗福也。”公曰：“忠之属也。可以一战。战则请从。”公与之乘，战于长勺。公将鼓之。刿曰：“未可。”齐人三鼓。刿曰：“可矣。”齐师败绩。公将驰之。刿曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐齐师。既克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼竭我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”",
+      "marks": [
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "齐",
+          "raw_start": 3,
+          "raw_end": 4
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "曹刿",
+          "raw_start": 10,
+          "raw_end": 12
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "长勺",
+          "raw_start": 73,
+          "raw_end": 75
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "刿",
+          "raw_start": 79,
+          "raw_end": 80
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "齐",
+          "raw_start": 83,
+          "raw_end": 84
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "刿",
+          "raw_start": 87,
+          "raw_end": 88
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "齐",
+          "raw_start": 91,
+          "raw_end": 92
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "刿",
+          "raw_start": 99,
+          "raw_end": 100
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "齐",
+          "raw_start": 117,
+          "raw_end": 118
+        }
+      ],
+      "citations": [
+        {
+          "quote": "肉食者鄙未能远谋",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "卫灵公",
+          "hint_snippet": "道不同不相为谋",
+          "hint_ratio": 0.1333
+        },
+        {
+          "quote": "何以战",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "求仁而得仁又何怨",
+          "hint_ratio": 0.1818
+        },
+        {
+          "quote": "小惠未遍民弗从也",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求也虽执鞭",
+          "hint_ratio": 0.125
+        },
+        {
+          "quote": "小信未孚神弗福也",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求也虽执鞭",
+          "hint_ratio": 0.125
+        },
+        {
+          "quote": "忠之属也可以一战战则请从",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "鞭之士吾亦为之如不可求从",
+          "hint_ratio": 0.25
+        },
+        {
+          "quote": "未可",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求",
+          "hint_ratio": 0.3333
+        },
+        {
+          "quote": "可矣",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求",
+          "hint_ratio": 0.3333
+        },
+        {
+          "quote": "未可",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求",
+          "hint_ratio": 0.3333
+        },
+        {
+          "quote": "可矣",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求",
+          "hint_ratio": 0.3333
+        },
+        {
+          "quote": "夫战勇气也一鼓作气再而衰三而竭彼竭我盈故克之夫大国难测也惧有伏焉吾视其辙乱望其旗靡故逐之",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求也虽执鞭之士吾亦为之如不可求从吾所好",
+          "hint_ratio": 0.1212
+        }
+      ],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 171 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 171
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 10 对）。",
+          "details": {
+            "double_quote_pairs": 10
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 9 处，原文专名表命中 9 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 9,
+            "expected": 9,
+            "by_type": {
+              "人": 4,
+              "地": 5,
+              "书": 0
+            }
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「肉食者鄙未能远谋…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "肉食者鄙未能远谋"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「何以战…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "何以战"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「小惠未遍民弗从也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "小惠未遍民弗从也"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「小信未孚神弗福也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "小信未孚神弗福也"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「忠之属也可以一战战则请从…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "忠之属也可以一战战则请从"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「未可…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "未可"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「可矣…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "可矣"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「未可…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "未可"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「可矣…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "可矣"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「夫战勇气也一鼓作气再而衰三而竭彼竭我盈故克之夫大…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "夫战勇气也一鼓作气再而衰三而竭彼竭我盈故克之夫大国难测也惧有伏焉吾视其辙乱望其旗靡故逐之"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "citations-none-verified",
+          "message": "共 10 对双引号，均为正文对话，无需要与典籍原文核对的引文。",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "suwu",
+      "title": "苏武传（节选）",
+      "source": "《汉书·李广苏建传》",
+      "note": "西北史地与匈奴名号密集：且鞮侯单于、昆邪王、浞野侯、阏氏、缑王、长水等生僻专名。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 183,
+      "raw_sha256": "acb76d9237d2479ffabd868b1e98c2ebd250bed3435090802dc76ffdab4e30f5",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "info": 2,
+        "pass": 3
+      },
+      "clean_text": "苏武字子卿，少以父任，兄弟并为郎。天汉元年，且鞮侯单于初立，恐汉袭之，乃曰：“汉天子我丈人行也。”尽归汉使路充国等。武帝嘉其义，乃遣武以中郎将使持节送匈奴使留在汉者，因厚赂单于，答其善意。武与副中郎将张胜及假吏常惠等募士、斥候百余人俱。既至匈奴，置币遗单于。单于益骄，非汉所望也。方欲发使送武等，会缑王与长水虞常等谋反匈奴中。缑王者，昆邪王姊子也，与昆邪王俱降汉，后随浞野侯没胡中。及卫律所将降者，阴相与谋劫单于母阏氏归汉。",
+      "marks": [
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "苏武",
+          "raw_start": 0,
+          "raw_end": 2
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "子卿",
+          "raw_start": 3,
+          "raw_end": 5
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "且鞮侯单于",
+          "raw_start": 18,
+          "raw_end": 23
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 26,
+          "raw_end": 27
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 31,
+          "raw_end": 32
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 41,
+          "raw_end": 42
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "路充国",
+          "raw_start": 43,
+          "raw_end": 46
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "武帝",
+          "raw_start": 47,
+          "raw_end": 49
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "武",
+          "raw_start": 54,
+          "raw_end": 55
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "匈奴",
+          "raw_start": 63,
+          "raw_end": 65
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 68,
+          "raw_end": 69
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "单于",
+          "raw_start": 73,
+          "raw_end": 75
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "武",
+          "raw_start": 79,
+          "raw_end": 80
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "张胜",
+          "raw_start": 85,
+          "raw_end": 87
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "常惠",
+          "raw_start": 90,
+          "raw_end": 92
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "匈奴",
+          "raw_start": 103,
+          "raw_end": 105
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "单于",
+          "raw_start": 108,
+          "raw_end": 110
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "单于",
+          "raw_start": 110,
+          "raw_end": 112
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 115,
+          "raw_end": 116
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "武",
+          "raw_start": 124,
+          "raw_end": 125
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "缑王",
+          "raw_start": 127,
+          "raw_end": 129
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "长水",
+          "raw_start": 130,
+          "raw_end": 132
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "虞常",
+          "raw_start": 132,
+          "raw_end": 134
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "匈奴",
+          "raw_start": 137,
+          "raw_end": 139
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "缑王",
+          "raw_start": 140,
+          "raw_end": 142
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "昆邪王",
+          "raw_start": 143,
+          "raw_end": 146
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "昆邪王",
+          "raw_start": 150,
+          "raw_end": 153
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 155,
+          "raw_end": 156
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "浞野侯",
+          "raw_start": 158,
+          "raw_end": 161
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "胡",
+          "raw_start": 162,
+          "raw_end": 163
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "卫律",
+          "raw_start": 165,
+          "raw_end": 167
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "单于",
+          "raw_start": 176,
+          "raw_end": 178
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "阏氏",
+          "raw_start": 179,
+          "raw_end": 181
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "汉",
+          "raw_start": 182,
+          "raw_end": 183
+        }
+      ],
+      "citations": [
+        {
+          "quote": "汉天子我丈人行也",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "富而可求也虽执鞭",
+          "hint_ratio": 0.125
+        }
+      ],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 183 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 183
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 1 对）。",
+          "details": {
+            "double_quote_pairs": 1
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 34 处，原文专名表命中 34 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 34,
+            "expected": 34,
+            "by_type": {
+              "人": 22,
+              "地": 12,
+              "书": 0
+            }
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「汉天子我丈人行也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "汉天子我丈人行也"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "citations-none-verified",
+          "message": "共 1 对双引号，均为正文对话，无需要与典籍原文核对的引文。",
+          "details": {}
+        }
+      ]
+    },
+    {
+      "id": "boyi",
+      "title": "伯夷列传（节选，含孔子引《论语》）",
+      "source": "《史记·伯夷列传》",
+      "note": "含《诗》《书》书名号与多条孔子引语：「伯夷叔齐不念旧恶怨是用希」与《论语·公冶长》起止一致；「求仁得仁又何怨乎」是《史记》引文，与《论语·述而》传世本「求仁而得仁又何怨」有异文，核对程序应提示人工对勘。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 187,
+      "raw_sha256": "a3c8b4ccc03300c16a7b4f16e1b6a255d9a3ed18eee574353d0e72954e5a327c",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 2,
+        "info": 2,
+        "pass": 4
+      },
+      "clean_text": "夫学者载籍极博，犹考信于六艺。《诗》《书》虽缺，然虞夏之文可知也。尧将逊位，让于虞舜舜禹之间，岳牧咸荐，乃试之于位，典职数十年，功用既兴，然后授政。示天下重器，王者大统，传天下若斯之难也。而说者曰：“尧让天下于许由，许由不受，耻之逃隐。及夏之时，有卞随、务光者。此何以称焉？”太史公曰：“余登箕山，其上盖有许由冢云。”孔子序列古之仁圣贤人，如吴太伯、伯夷之伦详矣。余以所闻由光义至高，其文辞不少概见，何哉？孔子曰：“伯夷、叔齐，不念旧恶，怨是用希。”“求仁得仁，又何怨乎？”",
+      "marks": [
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "诗",
+          "raw_start": 13,
+          "raw_end": 14
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "书",
+          "raw_start": 14,
+          "raw_end": 15
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "虞",
+          "raw_start": 18,
+          "raw_end": 19
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "夏",
+          "raw_start": 19,
+          "raw_end": 20
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "尧",
+          "raw_start": 25,
+          "raw_end": 26
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "虞舜",
+          "raw_start": 31,
+          "raw_end": 33
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "舜",
+          "raw_start": 33,
+          "raw_end": 34
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "禹",
+          "raw_start": 34,
+          "raw_end": 35
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "尧",
+          "raw_start": 80,
+          "raw_end": 81
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "许由",
+          "raw_start": 85,
+          "raw_end": 87
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "许由",
+          "raw_start": 87,
+          "raw_end": 89
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "夏",
+          "raw_start": 96,
+          "raw_end": 97
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "卞随",
+          "raw_start": 100,
+          "raw_end": 102
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "务光",
+          "raw_start": 102,
+          "raw_end": 104
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "太史公",
+          "raw_start": 110,
+          "raw_end": 113
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "箕山",
+          "raw_start": 116,
+          "raw_end": 118
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "许由",
+          "raw_start": 122,
+          "raw_end": 124
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "孔子",
+          "raw_start": 126,
+          "raw_end": 128
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "吴太伯",
+          "raw_start": 137,
+          "raw_end": 140
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "伯夷",
+          "raw_start": 140,
+          "raw_end": 142
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "由",
+          "raw_start": 150,
+          "raw_end": 151
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "光",
+          "raw_start": 151,
+          "raw_end": 152
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "孔子",
+          "raw_start": 164,
+          "raw_end": 166
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "伯夷",
+          "raw_start": 167,
+          "raw_end": 169
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "叔齐",
+          "raw_start": 169,
+          "raw_end": 171
+        }
+      ],
+      "citations": [
+        {
+          "quote": "尧让天下于许由许由不受耻之逃隐及夏之时有卞随务光者此何以称焉",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "卫灵公",
+          "hint_snippet": "道不同不相为谋",
+          "hint_ratio": 0.0541
+        },
+        {
+          "quote": "余登箕山其上盖有许由冢云",
+          "matched": false,
+          "exact": false,
+          "status": "dialogue",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "公冶长",
+          "hint_snippet": "子曰伯夷叔齐不念旧恶怨是用希",
+          "hint_ratio": 0.0
+        },
+        {
+          "quote": "伯夷叔齐不念旧恶怨是用希",
+          "matched": true,
+          "exact": true,
+          "status": "exact",
+          "attributed_book": "",
+          "book": "论语",
+          "chapter": "公冶长",
+          "source_start": 2,
+          "source_end": 14,
+          "source_text": "伯夷叔齐不念旧恶怨是用希",
+          "ratio": 1.0,
+          "hint_book": "",
+          "hint_chapter": "",
+          "hint_snippet": "",
+          "hint_ratio": 0.0
+        },
+        {
+          "quote": "求仁得仁又何怨乎",
+          "matched": false,
+          "exact": false,
+          "status": "variant",
+          "attributed_book": "",
+          "book": "",
+          "chapter": "",
+          "source_start": null,
+          "source_end": null,
+          "source_text": "",
+          "ratio": 0.0,
+          "hint_book": "论语",
+          "hint_chapter": "述而",
+          "hint_snippet": "求仁而得仁又何怨",
+          "hint_ratio": 0.875
+        }
+      ],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 187 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 187
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 4 对）。",
+          "details": {
+            "double_quote_pairs": 4
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 25 处，原文专名表命中 25 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 25,
+            "expected": 25,
+            "by_type": {
+              "人": 19,
+              "地": 4,
+              "书": 2
+            }
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「尧让天下于许由许由不受耻之逃隐及夏之时有卞随务光…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "尧让天下于许由许由不受耻之逃隐及夏之时有卞随务光者此何以称焉"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "info",
+          "code": "dialogue-not-classic-quote",
+          "message": "引号内容「余登箕山其上盖有许由冢云…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。",
+          "details": {
+            "quote": "余登箕山其上盖有许由冢云"
+          }
+        },
+        {
+          "check": "citations",
+          "status": "pass",
+          "code": "citation-matches-source",
+          "message": "引文「伯夷叔齐不念旧恶怨是用希」与《论语》·公冶长原文第 3–14 字完全对得上起止。",
+          "details": {
+            "quote": "伯夷叔齐不念旧恶怨是用希",
+            "matched": true,
+            "exact": true,
+            "status": "exact",
+            "attributed_book": "",
+            "book": "论语",
+            "chapter": "公冶长",
+            "source_start": 2,
+            "source_end": 14,
+            "source_text": "伯夷叔齐不念旧恶怨是用希",
+            "ratio": 1.0,
+            "hint_book": "",
+            "hint_chapter": "",
+            "hint_snippet": "",
+            "hint_ratio": 0.0
+          }
+        },
+        {
+          "check": "citations",
+          "status": "warn",
+          "code": "citation-possible-variant",
+          "message": "引号内容「求仁得仁又何怨乎」与《论语》·述而「求仁而得仁又何怨」高度相近（相似度 0.88）但不完全一致，可能是异文、节引或通假，需与原典逐字对勘起止。",
+          "details": {
+            "quote": "求仁得仁又何怨乎",
+            "matched": false,
+            "exact": false,
+            "status": "variant",
+            "attributed_book": "",
+            "book": "",
+            "chapter": "",
+            "source_start": null,
+            "source_end": null,
+            "source_text": "",
+            "ratio": 0.0,
+            "hint_book": "论语",
+            "hint_chapter": "述而",
+            "hint_snippet": "求仁而得仁又何怨",
+            "hint_ratio": 0.875
+          }
+        },
+        {
+          "check": "citations",
+          "status": "warn",
+          "code": "citation-summary",
+          "message": "引文核对完成：1 条与典籍原文起止完全一致，1 条未能精确对上（含书名归属误引与异文疑似，见上方明细，需人工复核）。",
+          "details": {
+            "verified": 1,
+            "needs_review": 1
+          }
+        }
+      ]
+    },
+    {
+      "id": "baorenan",
+      "title": "报任安书·发愤著书（节选）",
+      "source": "《汉书·司马迁传》（《报任安书》）",
+      "note": "书名密集：《周易》《春秋》《离骚》《国语》《兵法》《吕览》《说难》《孤愤》《诗》；兼有人名与「秦」「蜀」地名。",
+      "model": "guwen-stub/1.0 in-process",
+      "raw_length": 111,
+      "raw_sha256": "445e79792b39d2d9498704af99ab2a2064f0408517d482119c86176d3dfb2141",
+      "accepted": true,
+      "strict_citations": false,
+      "counts": {
+        "error": 0,
+        "warn": 0,
+        "info": 0,
+        "pass": 3
+      },
+      "clean_text": "古者富贵而名摩灭，不可胜记，唯倜傥非常之人称焉。盖文王拘而演《周易》；仲尼厄而作《春秋》；屈原放逐，乃赋《离骚》；左丘失明，厥有《国语》；孙子膑脚，《兵法》修列；不韦迁蜀，世传《吕览》；韩非囚秦，《说难》《孤愤》；《诗》三百篇，大底圣贤发愤之所为作也。此人皆意有所郁结，不得通其道，故述往事，思来者。",
+      "marks": [
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "文王",
+          "raw_start": 22,
+          "raw_end": 24
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "周易",
+          "raw_start": 27,
+          "raw_end": 29
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "仲尼",
+          "raw_start": 29,
+          "raw_end": 31
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "春秋",
+          "raw_start": 34,
+          "raw_end": 36
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "屈原",
+          "raw_start": 36,
+          "raw_end": 38
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "离骚",
+          "raw_start": 42,
+          "raw_end": 44
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "左丘",
+          "raw_start": 44,
+          "raw_end": 46
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "国语",
+          "raw_start": 50,
+          "raw_end": 52
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "孙子",
+          "raw_start": 52,
+          "raw_end": 54
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "兵法",
+          "raw_start": 56,
+          "raw_end": 58
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "不韦",
+          "raw_start": 60,
+          "raw_end": 62
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "蜀",
+          "raw_start": 63,
+          "raw_end": 64
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "吕览",
+          "raw_start": 66,
+          "raw_end": 68
+        },
+        {
+          "type": "人",
+          "type_label": "人名",
+          "text": "韩非",
+          "raw_start": 68,
+          "raw_end": 70
+        },
+        {
+          "type": "地",
+          "type_label": "地名",
+          "text": "秦",
+          "raw_start": 71,
+          "raw_end": 72
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "说难",
+          "raw_start": 72,
+          "raw_end": 74
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "孤愤",
+          "raw_start": 74,
+          "raw_end": 76
+        },
+        {
+          "type": "书",
+          "type_label": "书名",
+          "text": "诗",
+          "raw_start": 76,
+          "raw_end": 77
+        }
+      ],
+      "citations": [],
+      "findings": [
+        {
+          "check": "fidelity",
+          "status": "pass",
+          "code": "char-for-char-ok",
+          "message": "逐字核对通过：剥离标点与专名标签后共 111 个原字，与原文完全一致，模型未增删改任何字。",
+          "details": {
+            "raw_length": 111
+          }
+        },
+        {
+          "check": "quote-pairs",
+          "status": "pass",
+          "code": "quotes-paired",
+          "message": "引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 0 对）。",
+          "details": {
+            "double_quote_pairs": 0
+          }
+        },
+        {
+          "check": "marks",
+          "status": "pass",
+          "code": "marks-correct",
+          "message": "专名号核对通过：共标注 18 处，原文专名表命中 18 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。",
+          "details": {
+            "marked": 18,
+            "expected": 18,
+            "by_type": {
+              "人": 7,
+              "地": 2,
+              "书": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

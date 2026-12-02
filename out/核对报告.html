@@ -1,0 +1,203 @@
+<title>古文标点助手 · 核对报告</title>
+<style>
+:root{
+  --bg:#f7f3ea; --paper:#fffdf7; --fg:#2b2620; --muted:#6f665a;
+  --line:#e3d9c6; --accent:#7a1f1f;
+  --person:#b3261e; --place:#155e9c; --book:#1b7a43;
+  --ok:#1b7a43; --warn:#9a6200; --err:#b3261e; --info:#5b6470;
+  --chip-bg:#efe7d6;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#1c1915; --paper:#26221c; --fg:#ece3d2; --muted:#b3a892;
+    --line:#3d362b; --accent:#e0a458;
+    --person:#ff8a80; --place:#82b1ff; --book:#81c784;
+    --ok:#81c784; --warn:#ffcc80; --err:#ef9a9a; --info:#b0bec5;
+    --chip-bg:#332d24;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1c1915; --paper:#26221c; --fg:#ece3d2; --muted:#b3a892;
+  --line:#3d362b; --accent:#e0a458;
+  --person:#ff8a80; --place:#82b1ff; --book:#81c784;
+  --ok:#81c784; --warn:#ffcc80; --err:#ef9a9a; --info:#b0bec5;
+  --chip-bg:#332d24;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--fg);
+  font-family:"Songti SC","Noto Serif CJK SC","Source Han Serif SC",serif;
+  font-size:16px; line-height:1.9;
+  padding:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right))
+          48px max(16px,env(safe-area-inset-left));
+}
+.wrap{max-width:980px;margin:0 auto}
+header.page{padding:28px 0 18px;border-bottom:2px solid var(--accent);margin-bottom:22px}
+h1{font-size:26px;margin:0 0 8px;letter-spacing:2px}
+.sub{color:var(--muted);font-size:14px;font-family:system-ui,sans-serif}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:18px 0 26px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:10px;
+  padding:14px 18px;min-width:150px;flex:1}
+.card .num{font-size:30px;font-weight:700;font-family:system-ui,sans-serif}
+.card .lbl{color:var(--muted);font-size:13px;font-family:system-ui,sans-serif}
+.card.ok .num{color:var(--ok)} .card.warn .num{color:var(--warn)}
+.card.err .num{color:var(--err)} .card.info .num{color:var(--info)}
+section.sample{background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:22px 26px;margin:0 0 26px;overflow:hidden}
+h2{font-size:21px;margin:0 0 4px}
+.src{color:var(--muted);font-size:14px;font-family:system-ui,sans-serif;margin-bottom:14px}
+.verdict{display:inline-block;font-family:system-ui,sans-serif;font-size:13px;
+  padding:3px 12px;border-radius:999px;margin:6px 0 14px}
+.verdict.pass{background:color-mix(in srgb,var(--ok) 15%,transparent);color:var(--ok)}
+.verdict.error{background:color-mix(in srgb,var(--err) 15%,transparent);color:var(--err)}
+.legend{font-family:system-ui,sans-serif;font-size:13px;color:var(--muted);margin:0 0 10px}
+.legend b{font-weight:600}
+.zn{text-decoration-line:underline;text-decoration-thickness:2px;
+  text-underline-offset:4px;white-space:nowrap}
+.zn-人{text-decoration-color:var(--person);color:var(--person)}
+.zn-地{text-decoration-color:var(--place);color:var(--place)}
+.zn-书{text-decoration-color:var(--book);color:var(--book);font-weight:600}
+.punctuated{font-size:18px;line-height:2.15;letter-spacing:.5px;
+  background:var(--bg);border:1px dashed var(--line);border-radius:8px;
+  padding:16px 18px;margin:10px 0 18px;overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-family:system-ui,sans-serif;
+  margin:8px 0 14px;display:block;overflow-x:auto}
+th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--chip-bg);white-space:nowrap}
+tr.pass td{color:var(--ok)} tr.warn td{color:var(--warn)} tr.error td{color:var(--err)}
+tr.info td{color:var(--info)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;
+  background:var(--chip-bg);padding:1px 5px;border-radius:4px}
+details.findings{margin-top:6px}
+details.findings summary{cursor:pointer;font-family:system-ui,sans-serif;font-size:14px;
+  color:var(--accent);padding:6px 0}
+.finding{font-family:system-ui,sans-serif;font-size:13.5px;padding:7px 10px;
+  border-left:4px solid var(--line);margin:6px 0;background:var(--bg);border-radius:0 6px 6px 0}
+.finding.error{border-left-color:var(--err)} .finding.warn{border-left-color:var(--warn)}
+.finding.pass{border-left-color:var(--ok)} .finding.info{border-left-color:var(--info)}
+.badge{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;
+  margin-right:8px;font-family:system-ui,sans-serif;color:#fff}
+.badge.error{background:var(--err)} .badge.warn{background:var(--warn)}
+.badge.pass{background:var(--ok)} .badge.info{background:var(--info)}
+footer{color:var(--muted);font-size:12.5px;font-family:system-ui,sans-serif;
+  border-top:1px solid var(--line);padding-top:14px;margin-top:10px}
+.mut{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:20px 26px;margin-bottom:26px}
+.mut h2{font-size:19px}
+@media (max-width:560px){
+  body{font-size:15px}
+  section.sample{padding:16px 14px}
+  .punctuated{font-size:16.5px;padding:12px}
+  .card{min-width:120px}
+}
+</style>
+<div class="wrap">
+  <header class="page">
+    <h1>古文标点助手 · 逐字核对报告</h1>
+    <div class="sub">离线 Python 流水线 ｜ 桩模型 stub/1.0 ｜
+      五道闸门：逐字保真 · 标签语法 · 引号配对 · 专名号 · 引文起止</div>
+  </header>
+  <div class="cards">
+    <div class="card ok"><div class="num">6</div><div class="lbl">样例段落</div></div>
+    <div class="card ok"><div class="num">19</div><div class="lbl">通过项</div></div>
+    <div class="card warn"><div class="num">2</div><div class="lbl">警告（待人工复核）</div></div>
+    <div class="card err"><div class="num">0</div><div class="lbl">硬错误</div></div>
+    <div class="card info"><div class="num">139</div><div class="lbl">专名标注处</div></div>
+    <div class="card info"><div class="num">22</div><div class="lbl">引文核对条次</div></div>
+  </div>
+  
+<section class="sample" id="hongmen">
+  <h2>鸿门宴（节选）</h2>
+  <div class="src">《史记·项羽本纪》　|　原文 141 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated"><span class="zn zn-人">沛公</span>军<span class="zn zn-地">霸上</span>，未得与<span class="zn zn-人">项羽</span>相见。<span class="zn zn-人">沛公</span>左司马<span class="zn zn-人">曹无伤</span>使人言于<span class="zn zn-人">项羽</span>曰：“<span class="zn zn-人">沛公</span>欲王<span class="zn zn-地">关中</span>，使<span class="zn zn-人">子婴</span>为相，珍宝尽有之。”<span class="zn zn-人">项羽</span>大怒曰：“旦日飨士卒，为击破<span class="zn zn-人">沛公</span>军！”当是时，<span class="zn zn-人">项羽</span>兵四十万，在<span class="zn zn-地">新丰</span><span class="zn zn-地">鸿门</span>；<span class="zn zn-人">沛公</span>兵十万，在<span class="zn zn-地">霸上</span>。<span class="zn zn-人">范增</span>说<span class="zn zn-人">项羽</span>曰：“<span class="zn zn-人">沛公</span>居<span class="zn zn-地">山东</span>时，贪于财货，好美姬。今入关，财物无所取，妇女无所幸，此其志不在小。吾令人望其气，皆为龙虎，成五采，此天子气也。急击勿失！”</div>
+  <h3 style="font-size:16px;margin:16px 0 6px">引文起止核对</h3><table><thead><tr><th>结果</th><th>模型稿引文（归一化）</th><th>典籍出处</th><th>起止 / 线索</th></tr></thead><tbody><tr class="info"><td>· 正文对话</td><td>沛公欲王关中使子婴为相珍宝尽有之</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>旦日飨士卒为击破沛公军</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>沛公居山东时贪于财货好美姬今入关财物无所取妇女无所幸此其志不在小吾令人望其气皆为</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr></tbody></table>
+  <details class="findings" open>
+    <summary>全部核对明细（7 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 141 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 3 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 20 处，原文专名表命中 20 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「沛公欲王关中使子婴为相珍宝尽有之…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「旦日飨士卒为击破沛公军…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「沛公居山东时贪于财货好美姬今入关财物无所取妇女无…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/citations-none-verified</code></td><td>共 3 对双引号，均为正文对话，无需要与典籍原文核对的引文。</td></tr></tbody></table>
+  </details>
+</section>
+<section class="sample" id="lianpo">
+  <h2>完璧归赵·缪贤荐蔺相如（节选）</h2>
+  <div class="src">《史记·廉颇蔺相如列传》　|　原文 253 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated"><span class="zn zn-人">蔺相如</span>者，<span class="zn zn-地">赵</span>人也，为<span class="zn zn-地">赵</span>宦者令<span class="zn zn-人">缪贤</span>舍人。<span class="zn zn-人">赵惠文王</span>时，得<span class="zn zn-地">楚</span>和氏璧。<span class="zn zn-人">秦昭王</span>闻之，使人遗<span class="zn zn-人">赵王</span>书，愿以十五城请易璧。<span class="zn zn-人">赵王</span>与大将军<span class="zn zn-人">廉颇</span>诸大臣谋：欲予<span class="zn zn-地">秦</span>，<span class="zn zn-地">秦</span>城恐不可得，徒见欺；欲勿予，即患<span class="zn zn-地">秦</span>兵之来。计未定，求人可使报<span class="zn zn-地">秦</span>者，未得。宦者令<span class="zn zn-人">缪贤</span>曰：“臣舍人<span class="zn zn-人">蔺相如</span>可使。”王问：“何以知之？”对曰：“臣尝有罪，窃计欲亡走<span class="zn zn-地">燕</span>，臣舍人<span class="zn zn-人">相如</span>止臣，曰：‘君何以知<span class="zn zn-人">燕王</span>？’臣语曰：‘臣尝从<span class="zn zn-人">大王</span>与<span class="zn zn-人">燕王</span>会境上，<span class="zn zn-人">燕王</span>私握臣手，曰：“愿结友”。以此知之，故欲往。’<span class="zn zn-人">相如</span>谓臣曰：‘夫<span class="zn zn-地">赵</span>强而<span class="zn zn-地">燕</span>弱，而君幸于<span class="zn zn-人">赵王</span>，故<span class="zn zn-人">燕王</span>欲结于君。今君乃亡<span class="zn zn-地">赵</span>走<span class="zn zn-地">燕</span>，<span class="zn zn-地">燕</span>畏<span class="zn zn-地">赵</span>，其势必不敢留君，而束君归<span class="zn zn-地">赵</span>矣。君不如肉袒伏斧质请罪，则幸得脱矣。’臣从其计，<span class="zn zn-人">大王</span>亦幸赦臣。臣窃以为其人勇士，有智谋，宜可使。”</div>
+  <h3 style="font-size:16px;margin:16px 0 6px">引文起止核对</h3><table><thead><tr><th>结果</th><th>模型稿引文（归一化）</th><th>典籍出处</th><th>起止 / 线索</th></tr></thead><tbody><tr class="info"><td>· 正文对话</td><td>臣舍人蔺相如可使</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>何以知之</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>愿结友</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>臣尝有罪窃计欲亡走燕臣舍人相如止臣曰君何以知燕王臣语曰臣尝从大王与燕王会境上燕王</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr></tbody></table>
+  <details class="findings" open>
+    <summary>全部核对明细（8 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 253 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 4 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 33 处，原文专名表命中 33 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「臣舍人蔺相如可使…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「何以知之…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「愿结友…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「臣尝有罪窃计欲亡走燕臣舍人相如止臣曰君何以知燕王…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/citations-none-verified</code></td><td>共 4 对双引号，均为正文对话，无需要与典籍原文核对的引文。</td></tr></tbody></table>
+  </details>
+</section>
+<section class="sample" id="caogui">
+  <h2>曹刿论战</h2>
+  <div class="src">《左传·庄公十年》　|　原文 171 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated">十年春，<span class="zn zn-地">齐</span>师伐我。公将战，<span class="zn zn-人">曹刿</span>请见。其乡人曰：“肉食者鄙，未能远谋。”乃入见。问：“何以战？”公曰：“小惠未遍，民弗从也。”公曰：“小信未孚，神弗福也。”公曰：“忠之属也。可以一战。战则请从。”公与之乘，战于<span class="zn zn-地">长勺</span>。公将鼓之。<span class="zn zn-人">刿</span>曰：“未可。”<span class="zn zn-地">齐</span>人三鼓。<span class="zn zn-人">刿</span>曰：“可矣。”<span class="zn zn-地">齐</span>师败绩。公将驰之。<span class="zn zn-人">刿</span>曰：“未可。”下视其辙，登轼而望之，曰：“可矣。”遂逐<span class="zn zn-地">齐</span>师。既克，公问其故。对曰：“夫战，勇气也。一鼓作气，再而衰，三而竭。彼竭我盈，故克之。夫大国，难测也，惧有伏焉。吾视其辙乱，望其旗靡，故逐之。”</div>
+  <h3 style="font-size:16px;margin:16px 0 6px">引文起止核对</h3><table><thead><tr><th>结果</th><th>模型稿引文（归一化）</th><th>典籍出处</th><th>起止 / 线索</th></tr></thead><tbody><tr class="info"><td>· 正文对话</td><td>肉食者鄙未能远谋</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>何以战</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>小惠未遍民弗从也</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>小信未孚神弗福也</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>忠之属也可以一战战则请从</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>未可</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>可矣</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>未可</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>可矣</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>夫战勇气也一鼓作气再而衰三而竭彼竭我盈故克之夫大国难测也惧有伏焉吾视其辙乱望其旗</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr></tbody></table>
+  <details class="findings" open>
+    <summary>全部核对明细（14 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 171 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 10 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 9 处，原文专名表命中 9 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「肉食者鄙未能远谋…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「何以战…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「小惠未遍民弗从也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「小信未孚神弗福也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「忠之属也可以一战战则请从…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「未可…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「可矣…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「未可…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「可矣…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「夫战勇气也一鼓作气再而衰三而竭彼竭我盈故克之夫大…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/citations-none-verified</code></td><td>共 10 对双引号，均为正文对话，无需要与典籍原文核对的引文。</td></tr></tbody></table>
+  </details>
+</section>
+<section class="sample" id="suwu">
+  <h2>苏武传（节选）</h2>
+  <div class="src">《汉书·李广苏建传》　|　原文 183 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated"><span class="zn zn-人">苏武</span>字<span class="zn zn-人">子卿</span>，少以父任，兄弟并为郎。天汉元年，<span class="zn zn-人">且鞮侯单于</span>初立，恐<span class="zn zn-地">汉</span>袭之，乃曰：“<span class="zn zn-地">汉</span>天子我丈人行也。”尽归<span class="zn zn-地">汉</span>使<span class="zn zn-人">路充国</span>等。<span class="zn zn-人">武帝</span>嘉其义，乃遣<span class="zn zn-人">武</span>以中郎将使持节送<span class="zn zn-地">匈奴</span>使留在<span class="zn zn-地">汉</span>者，因厚赂<span class="zn zn-人">单于</span>，答其善意。<span class="zn zn-人">武</span>与副中郎将<span class="zn zn-人">张胜</span>及假吏<span class="zn zn-人">常惠</span>等募士、斥候百余人俱。既至<span class="zn zn-地">匈奴</span>，置币遗<span class="zn zn-人">单于</span>。<span class="zn zn-人">单于</span>益骄，非<span class="zn zn-地">汉</span>所望也。方欲发使送<span class="zn zn-人">武</span>等，会<span class="zn zn-人">缑王</span>与<span class="zn zn-地">长水</span><span class="zn zn-人">虞常</span>等谋反<span class="zn zn-地">匈奴</span>中。<span class="zn zn-人">缑王</span>者，<span class="zn zn-人">昆邪王</span>姊子也，与<span class="zn zn-人">昆邪王</span>俱降<span class="zn zn-地">汉</span>，后随<span class="zn zn-人">浞野侯</span>没<span class="zn zn-地">胡</span>中。及<span class="zn zn-人">卫律</span>所将降者，阴相与谋劫<span class="zn zn-人">单于</span>母<span class="zn zn-人">阏氏</span>归<span class="zn zn-地">汉</span>。</div>
+  <h3 style="font-size:16px;margin:16px 0 6px">引文起止核对</h3><table><thead><tr><th>结果</th><th>模型稿引文（归一化）</th><th>典籍出处</th><th>起止 / 线索</th></tr></thead><tbody><tr class="info"><td>· 正文对话</td><td>汉天子我丈人行也</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr></tbody></table>
+  <details class="findings" open>
+    <summary>全部核对明细（5 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 183 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 1 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 34 处，原文专名表命中 34 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「汉天子我丈人行也…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/citations-none-verified</code></td><td>共 1 对双引号，均为正文对话，无需要与典籍原文核对的引文。</td></tr></tbody></table>
+  </details>
+</section>
+<section class="sample" id="boyi">
+  <h2>伯夷列传（节选，含孔子引《论语》）</h2>
+  <div class="src">《史记·伯夷列传》　|　原文 187 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated">夫学者载籍极博，犹考信于六艺。<span class="zn zn-书">《诗》</span><span class="zn zn-书">《书》</span>虽缺，然<span class="zn zn-地">虞</span><span class="zn zn-地">夏</span>之文可知也。<span class="zn zn-人">尧</span>将逊位，让于<span class="zn zn-人">虞舜</span><span class="zn zn-人">舜</span><span class="zn zn-人">禹</span>之间，岳牧咸荐，乃试之于位，典职数十年，功用既兴，然后授政。示天下重器，王者大统，传天下若斯之难也。而说者曰：“<span class="zn zn-人">尧</span>让天下于<span class="zn zn-人">许由</span>，<span class="zn zn-人">许由</span>不受，耻之逃隐。及<span class="zn zn-地">夏</span>之时，有<span class="zn zn-人">卞随</span>、<span class="zn zn-人">务光</span>者。此何以称焉？”<span class="zn zn-人">太史公</span>曰：“余登<span class="zn zn-地">箕山</span>，其上盖有<span class="zn zn-人">许由</span>冢云。”<span class="zn zn-人">孔子</span>序列古之仁圣贤人，如<span class="zn zn-人">吴太伯</span>、<span class="zn zn-人">伯夷</span>之伦详矣。余以所闻<span class="zn zn-人">由</span><span class="zn zn-人">光</span>义至高，其文辞不少概见，何哉？<span class="zn zn-人">孔子</span>曰：“<span class="zn zn-人">伯夷</span>、<span class="zn zn-人">叔齐</span>，不念旧恶，怨是用希。”“求仁得仁，又何怨乎？”</div>
+  <h3 style="font-size:16px;margin:16px 0 6px">引文起止核对</h3><table><thead><tr><th>结果</th><th>模型稿引文（归一化）</th><th>典籍出处</th><th>起止 / 线索</th></tr></thead><tbody><tr class="info"><td>· 正文对话</td><td>尧让天下于许由许由不受耻之逃隐及夏之时有卞随务光者此何以称焉</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="info"><td>· 正文对话</td><td>余登箕山其上盖有许由冢云</td><td>—</td><td>史书正文对话 / 叙述，或语料未收录，不做引文核对</td></tr><tr class="pass"><td>✓ 起止一致</td><td>伯夷叔齐不念旧恶怨是用希</td><td>《论语》·公冶长</td><td>原典第 3–14 字：伯夷叔齐不念旧恶怨是用希</td></tr><tr class="warn"><td>⚠ 异文疑似</td><td>求仁得仁又何怨乎</td><td>近邻《论语》·述而</td><td>「求仁而得仁又何怨」相似度 0.88；疑异文 / 节引 / 通假，待人工对勘</td></tr></tbody></table>
+  <details class="findings" open>
+    <summary>全部核对明细（8 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 187 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 4 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 25 处，原文专名表命中 25 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「尧让天下于许由许由不受耻之逃隐及夏之时有卞随务光…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="info"><td><span class="badge info">info</span></td><td><code>citations/dialogue-not-classic-quote</code></td><td>引号内容「余登箕山其上盖有许由冢云…」未在典籍语料中命中，按史书正文对话 / 叙述处理，不做引文起止核对。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>citations/citation-matches-source</code></td><td>引文「伯夷叔齐不念旧恶怨是用希」与《论语》·公冶长原文第 3–14 字完全对得上起止。</td></tr><tr class="warn"><td><span class="badge warn">warn</span></td><td><code>citations/citation-possible-variant</code></td><td>引号内容「求仁得仁又何怨乎」与《论语》·述而「求仁而得仁又何怨」高度相近（相似度 0.88）但不完全一致，可能是异文、节引或通假，需与原典逐字对勘起止。</td></tr><tr class="warn"><td><span class="badge warn">warn</span></td><td><code>citations/citation-summary</code></td><td>引文核对完成：1 条与典籍原文起止完全一致，1 条未能精确对上（含书名归属误引与异文疑似，见上方明细，需人工复核）。</td></tr></tbody></table>
+  </details>
+</section>
+<section class="sample" id="baorenan">
+  <h2>报任安书·发愤著书（节选）</h2>
+  <div class="src">《汉书·司马迁传》（《报任安书》）　|　原文 111 字　|　模型：guwen-stub/1.0 in-process</div>
+  <span class="verdict pass">✓ 核对通过（无硬错误）</span>
+  <p class="legend">专名号图例：<span class="zn zn-人">人名</span>
+  　<span class="zn zn-地">地名/国名</span>　<span class="zn zn-书">书名（《》）</span>
+  　— 彩色下划线即专名号位置</p>
+  <div class="punctuated">古者富贵而名摩灭，不可胜记，唯倜傥非常之人称焉。盖<span class="zn zn-人">文王</span>拘而演<span class="zn zn-书">《周易》</span>；<span class="zn zn-人">仲尼</span>厄而作<span class="zn zn-书">《春秋》</span>；<span class="zn zn-人">屈原</span>放逐，乃赋<span class="zn zn-书">《离骚》</span>；<span class="zn zn-人">左丘</span>失明，厥有<span class="zn zn-书">《国语》</span>；<span class="zn zn-人">孙子</span>膑脚，<span class="zn zn-书">《兵法》</span>修列；<span class="zn zn-人">不韦</span>迁<span class="zn zn-地">蜀</span>，世传<span class="zn zn-书">《吕览》</span>；<span class="zn zn-人">韩非</span>囚<span class="zn zn-地">秦</span>，<span class="zn zn-书">《说难》</span><span class="zn zn-书">《孤愤》</span>；<span class="zn zn-书">《诗》</span>三百篇，大底圣贤发愤之所为作也。此人皆意有所郁结，不得通其道，故述往事，思来者。</div>
+  
+  <details class="findings" open>
+    <summary>全部核对明细（3 条）</summary>
+    <table><thead><tr><th>级别</th><th>闸门/代码</th><th>说明</th></tr></thead><tbody><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>fidelity/char-for-char-ok</code></td><td>逐字核对通过：剥离标点与专名标签后共 111 个原字，与原文完全一致，模型未增删改任何字。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>quote-pairs/quotes-paired</code></td><td>引号配对通过：“”/‘’/（）/《》 均成对闭合、无交叉（其中双引号对话/引文 0 对）。</td></tr><tr class="pass"><td><span class="badge pass">pass</span></td><td><code>marks/marks-correct</code></td><td>专名号核对通过：共标注 18 处，原文专名表命中 18 处，漏标 0、错类 0、非法标注 0；人名 / 地名 / 书名类别均正确。</td></tr></tbody></table>
+  </details>
+</section>
+  
+<section class="mut">
+  <h2>对抗性变异演示（故意破坏模型稿，验证闸门能否拦截）</h2>
+  <table><thead><tr><th>结果</th><th>变异手法</th><th>期望命中闸门代码</th><th>实际命中</th></tr></thead>
+  <tbody><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>改字（曹无伤→曹无殇）</td><td><code>fidelity-replace</code></td><td><code>citations-none-verified、dialogue-not-classic-quote、fidelity-replace、mark-missing、mark-unknown、marks-has-errors、quotes-paired</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>脱字（霸上→上）</td><td><code>fidelity-missing</code></td><td><code>citations-none-verified、dialogue-not-classic-quote、fidelity-missing、mark-missing、mark-unknown、marks-has-errors、quotes-paired</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>私自增字（大怒→大怒道）</td><td><code>fidelity-insert-illegal</code></td><td><code>citations-none-verified、dialogue-not-classic-quote、fidelity-insert-illegal、marks-correct、quotes-paired</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>对话引号未闭合</td><td><code>quote-unclosed</code></td><td><code>char-for-char-ok、citations-none-verified、dialogue-not-classic-quote、marks-correct、quote-unclosed</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>专名错类（鸿门 地→人）</td><td><code>mark-wrong-type</code></td><td><code>char-for-char-ok、citations-none-verified、dialogue-not-classic-quote、mark-type-mismatch-span、mark-wrong-type、marks-has-errors、quotes-paired</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>专名漏标（范增）</td><td><code>mark-missing</code></td><td><code>char-for-char-ok、citations-none-verified、dialogue-not-classic-quote、mark-missing、marks-has-errors、quotes-paired</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>专名标签残缺</td><td><code>tag-unbalanced</code></td><td><code>char-for-char-ok、citations-none-verified、dialogue-not-classic-quote、mark-missing、marks-has-errors、quotes-paired、tag-unbalanced</code></td></tr><tr class="pass"><td><span class="badge pass">已拦截</span></td><td>引文起止对不上（异文/误引）</td><td><code>citation-source-mismatch</code></td><td><code>char-for-char-ok、citation-source-mismatch、citation-summary、marks-correct、quotes-paired</code></td></tr></tbody></table>
+</section>
+  <footer>
+    本报告由 ancient_punct 自动生成：模型输出仅允许插入标点与专名标签，
+    剥离后与原文逐字比对；引文比对使用研究所本地典籍语料，全程无网络访问。
+  </footer>
+</div>
